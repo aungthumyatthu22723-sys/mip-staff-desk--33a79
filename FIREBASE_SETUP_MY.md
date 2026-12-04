@@ -4,11 +4,10 @@
 
 ## ၁။ Project ကို စစ်ဆေးပါ
 
-1. Firebase Console ကိုဖွင့်ပြီး App configuration ထဲတွင် သတ်မှတ်ထားသော Firebase Project ကို ရွေးပါ။
-2. Repository ထဲက `firebase-applet-config.json` ကိုဖွင့်ပါ။
-3. `projectId` သည် Firebase Console Project ID နှင့် ကိုက်ညီကြောင်း စစ်ပါ။
-4. `firestoreDatabaseId` ကို မှတ်သားပါ။ ၎င်းသည် Firestore database ID ဖြစ်ပြီး Project ID မဟုတ်ပါ။
-5. ထို database ID အတိအကျဖြင့် Firestore database ရှိမရှိ စစ်ပါ။ မရှိလျှင် လက်ရှိ database ထဲတွင် အချက်အလက်ရှိမရှိ အရင်စစ်ပြီးမှ အသစ်ဖန်တီးရန် ဆုံးဖြတ်ပါ။ မသေချာဘဲ `(default)` database သို့ ပြောင်းမသုံးပါနှင့်။
+1. Firebase Console ထဲတွင် `project-e9f6d983-90c8-4917-81e` Project ကို ရွေးပါ။
+2. Repository root ရှိ `firebase-applet-config.json` သည် App အတွက် အဓိက Config ဖြစ်သည်။ Netlify build က ZIP အတွင်းရှိ project အဟောင်း config ကို ဤဖိုင်ဖြင့် အစားထိုးသည်။
+3. Config ထဲက `projectId` သည် `project-e9f6d983-90c8-4917-81e` ဖြစ်ပြီး `firestoreDatabaseId` သည် `(default)` ဖြစ်ရမည်။
+4. Firebase Console ထဲတွင် အဲဒီ Project အောက်ရှိ `(default)` Firestore database ကို အသုံးပြုပါ။ Project ID နဲ့ Database ID မတူညီသော အရာများဖြစ်သည်။
 
 ## ၂။ Google Sign-In ဖွင့်ပါ
 
