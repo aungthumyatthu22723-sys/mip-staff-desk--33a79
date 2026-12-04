@@ -2,19 +2,19 @@
 
 This branch is the release candidate for the first hosted test:
 
-- Repository: `aungthumyatthu22723-sys/mip-staff-desk-`
+- Repository: `aungthumyatthu22723-sys/mip-staff-desk--33a79`
 - Branch: `blueprint/v1-bootstrap`
 - Build config: `netlify.toml`
 - Publish directory: `app/dist`
 - Netlify Functions: `netlify/functions`
 
-Do not deploy the `main` branch for this test: it does not contain the reviewed recovery and security changes yet.
+The repository's default and production branch is `blueprint/v1-bootstrap`. Keep Netlify's Production Branch set to this exact branch.
 
 ## 1. Create the Netlify site
 
 1. Sign in to Netlify and choose the Free plan.
 2. Select **Add new project → Import an existing project → GitHub**.
-3. Choose `aungthumyatthu22723-sys/mip-staff-desk-`.
+3. Choose `aungthumyatthu22723-sys/mip-staff-desk--33a79`.
 4. Select branch `blueprint/v1-bootstrap`.
 5. Let Netlify read the root `netlify.toml`. Do not replace its build command, publish directory or functions directory.
 6. Start the deploy. A successful deployment should create an HTTPS `*.netlify.app` hostname.
@@ -27,7 +27,7 @@ Open **Project configuration → Environment variables** and add these server-si
 
 | Variable | Required? | Value |
 |---|---|---|
-| `FIREBASE_PROJECT_ID` | Yes | The `projectId` value from the Firebase web config already in this repository |
+| `FIREBASE_PROJECT_ID` | Yes | `project-e9f6d983-90c8-4917-81e` (from the root `firebase-applet-config.json`) |
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | Yes | The complete JSON private-key file for a Firebase service account from the same project |
 | `ALLOWED_STAFF_EMAILS` | Yes | Comma-separated, lowercase Google email addresses allowed to call the API. Include the initial administrator account and only approved staff. |
 | `ENABLE_GEMINI_AI` | No | Leave unset or set to `false` until the data-privacy decision is made |
