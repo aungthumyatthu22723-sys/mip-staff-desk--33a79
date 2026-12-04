@@ -8,6 +8,7 @@ on:
       - ".github/workflows/source-audit.yml"
       - "mip-staff-desk-verified.zip"
       - "netlify.toml"
+      - "firebase-applet-config.json"
       - "netlify/functions/**"
       - "overrides/**"
       - "firestore.rules"
@@ -53,6 +54,16 @@ jobs:
           test -s overrides/patch-source.mjs
           mkdir -p app
           unzip -oq mip-staff-desk-verified.zip -d app
+          cp firebase-applet-config.json app/firebase-applet-config.json
+          node - <<'NODE'
+          const c = require("./app/firebase-applet-config.json");
+          if (c.projectId !== "project-e9f6d983-90c8-4917-81e") throw new Error("Unexpected Firebase projectId");
+          if (c.firestoreDatabaseId !== "(default)") throw new Error("Unexpected Firestore database ID");
+          if (c.authDomain !== "project-e9f6d983-90c8-4917-81e.firebaseapp.com") throw new Error("Unexpected Firebase authDomain");
+          console.log("Firebase project config: matched");
+          console.log("Firebase projectId:", c.projectId);
+          console.log("Firestore databaseId:", c.firestoreDatabaseId);
+          NODE
           mkdir -p app/src/data
           cp overrides/src/data/*.ts app/src/data/
           node overrides/patch-source.mjs app
