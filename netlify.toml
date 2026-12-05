@@ -1,5 +1,5 @@
 [build]
-  command = "rm -rf app && mkdir -p app && unzip -oq mip-staff-desk-verified.zip -d app && cp firebase-applet-config.json app/firebase-applet-config.json && mkdir -p app/src/data && cp overrides/src/data/*.ts app/src/data/ && node overrides/patch-source.mjs app && cp overrides/server/auth.ts app/server/auth.ts && cp app/firebase-applet-config.json firebase-applet-config.json && cd app && npm pkg set 'devDependencies.esbuild=^0.28.2' && npm install --include=dev --no-audit --no-fund && npm run lint && npm run build"
+  command = "rm -rf app && mkdir -p app && unzip -oq mip-staff-desk-verified.zip -d app && cp firebase-applet-config.json app/firebase-applet-config.json && mkdir -p app/src/data && cp overrides/src/data/*.ts app/src/data/ && node overrides/patch-source.mjs app && cp overrides/server/auth.ts app/server/auth.ts && mkdir -p app/public/.well-known && cp overrides/public/.well-known/assetlinks.json app/public/.well-known/assetlinks.json && cp app/firebase-applet-config.json firebase-applet-config.json && cd app && npm pkg set 'devDependencies.esbuild=^0.28.2' && npm install --include=dev --no-audit --no-fund && npm run lint && npm run build"
   publish = "app/dist"
   functions = "netlify/functions"
 
